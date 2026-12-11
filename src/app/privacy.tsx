@@ -41,6 +41,12 @@ const SECTIONS: { heading: string; body: string[] }[] = [
       "If this policy ever changes, the new version will be posted on this page with a new effective date.",
     ],
   },
+  {
+    heading: "Contact",
+    body: [
+      "Questions about this policy can be sent to jameslporter@gmail.com.",
+    ],
+  },
 ];
 
 export default function PrivacyPolicy() {
