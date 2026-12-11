@@ -28,6 +28,7 @@ export default function RootLayout() {
         name="scan"
         options={{ title: "Scan barcode", presentation: "modal" }}
       />
+      <Stack.Screen name="privacy" options={{ title: "Privacy policy" }} />
     </Stack>
   );
 }
