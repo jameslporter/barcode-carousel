@@ -1,0 +1,12 @@
+name: Submit Android build to internal testing
+
+# Run by hand from the Expo dashboard or the Expo MCP. Sends the store build
+# 1.0.0 (2) to the Google Play internal testing track using the service
+# account key assigned in Expo credentials.
+jobs:
+  submit_android:
+    name: Submit Android to Play internal track
+    type: submit
+    params:
+      build_id: 2900dbd3-f806-444b-b450-70b6756c8d0e
+      profile: production
