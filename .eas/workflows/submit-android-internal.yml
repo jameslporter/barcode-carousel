@@ -7,6 +7,8 @@ jobs:
   submit_android:
     name: Submit Android to Play internal track
     type: submit
+    env:
+      EXPO_DEBUG: "1"
     params:
       build_id: 2900dbd3-f806-444b-b450-70b6756c8d0e
       profile: production
