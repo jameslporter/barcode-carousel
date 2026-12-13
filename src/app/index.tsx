@@ -1,5 +1,6 @@
 import { Link, useFocusEffect } from "expo-router";
-import { useCallback, useState } from "react";
+import { Image } from "expo-image";
+import { useCallback, useMemo, useState } from "react";
 import {
   Alert,
   FlatList,
@@ -15,6 +16,7 @@ import {
 } from "react-native";
 
 import { BarcodeImage } from "@/components/barcode-image";
+import { CanopyEdge, Sparkles } from "@/components/carousel-decor";
 import {
   deleteBarcode,
   displayName,
@@ -23,6 +25,9 @@ import {
   type SavedBarcode,
   typeLabel,
 } from "@/lib/barcodes";
+import { type Theme, useTheme } from "@/lib/theme";
+
+const CAROUSEL_ART = require("../../assets/images/splash-icon.png");
 
 export default function Home() {
   const { width, height } = useWindowDimensions();
@@ -31,6 +36,8 @@ export default function Home() {
   const [listHeight, setListHeight] = useState(0);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [draftName, setDraftName] = useState("");
+  const theme = useTheme();
+  const styles = useMemo(() => makeStyles(theme), [theme]);
 
   // Reload whenever the screen comes back into focus, e.g. after scanning.
   useFocusEffect(
@@ -81,9 +88,18 @@ export default function Home() {
   if (barcodes.length === 0) {
     return (
       <View style={styles.empty}>
+        <Sparkles />
+        <CanopyEdge />
+        <Image
+          source={CAROUSEL_ART}
+          style={styles.emptyArt}
+          contentFit="contain"
+          accessibilityLabel="A carousel of unicorns"
+        />
         <Text style={styles.title}>No barcodes yet</Text>
         <Text style={styles.subtitle}>
-          Tap + to scan a loyalty card, ticket or anything with a barcode.
+          Tap + to add a loyalty card, ticket or anything with a barcode to
+          your carousel.
         </Text>
         <Link href="/scan" asChild>
           <Pressable style={styles.button}>
@@ -99,6 +115,8 @@ export default function Home() {
 
   return (
     <View style={styles.container}>
+      <Sparkles />
+      <CanopyEdge />
       <FlatList
         style={styles.list}
         onLayout={(e) => setListHeight(e.nativeEvent.layout.height)}
@@ -139,6 +157,7 @@ export default function Home() {
                     onSubmitEditing={finishRename}
                     onBlur={finishRename}
                     placeholder="Name this barcode"
+                    placeholderTextColor={theme.muted}
                     autoFocus
                     maxLength={60}
                     returnKeyType="done"
@@ -177,113 +196,126 @@ export default function Home() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  list: {
-    flex: 1,
-  },
-  page: {
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  card: {
-    alignItems: "center",
-    gap: 10,
-    padding: 16,
-    borderRadius: 20,
-    backgroundColor: "#FFFFFF",
-    shadowColor: "#000",
-    shadowOpacity: 0.12,
-    shadowRadius: 16,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 4,
-  },
-  meta: {
-    marginTop: 4,
-    fontSize: 14,
-    color: "#5F6B7A",
-    textAlign: "center",
-  },
-  actions: {
-    flexDirection: "row",
-    gap: 24,
-  },
-  action: {
-    fontSize: 15,
-    color: "#208AEF",
-  },
-  delete: {
-    color: "#D93025",
-  },
-  nameRow: {
-    alignSelf: "stretch",
-    marginTop: 6,
-    paddingTop: 14,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: "#D5DAE0",
-    alignItems: "center",
-  },
-  name: {
-    fontSize: 24,
-    fontWeight: "700",
-    color: "#111",
-    textAlign: "center",
-  },
-  nameMissing: {
-    color: "#8A94A0",
-    fontWeight: "600",
-  },
-  nameInput: {
-    alignSelf: "stretch",
-    paddingVertical: 4,
-    borderBottomWidth: 2,
-    borderBottomColor: "#208AEF",
-  },
-  dots: {
-    flexDirection: "row",
-    justifyContent: "center",
-    flexWrap: "wrap",
-    gap: 8,
-    paddingBottom: 32,
-    paddingHorizontal: 24,
-  },
-  dot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: "#C4CBD3",
-  },
-  dotActive: {
-    backgroundColor: "#208AEF",
-  },
-  empty: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    padding: 24,
-    gap: 12,
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: "700",
-  },
-  subtitle: {
-    fontSize: 16,
-    opacity: 0.7,
-    textAlign: "center",
-  },
-  button: {
-    marginTop: 8,
-    backgroundColor: "#208AEF",
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-    borderRadius: 10,
-  },
-  buttonText: {
-    color: "#FFF",
-    fontSize: 16,
-    fontWeight: "600",
-  },
-});
+function makeStyles(t: Theme) {
+  return StyleSheet.create({
+    container: {
+      flex: 1,
+    },
+    list: {
+      flex: 1,
+    },
+    page: {
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    card: {
+      alignItems: "center",
+      gap: 10,
+      padding: 16,
+      borderRadius: 24,
+      borderWidth: 3,
+      borderColor: t.gold,
+      backgroundColor: t.surface,
+      shadowColor: t.accent,
+      shadowOpacity: 0.25,
+      shadowRadius: 16,
+      shadowOffset: { width: 0, height: 4 },
+      elevation: 4,
+    },
+    meta: {
+      marginTop: 4,
+      fontSize: 14,
+      color: t.muted,
+      textAlign: "center",
+    },
+    actions: {
+      flexDirection: "row",
+      gap: 24,
+    },
+    action: {
+      fontSize: 15,
+      fontWeight: "600",
+      color: t.primary,
+    },
+    delete: {
+      color: t.danger,
+    },
+    nameRow: {
+      alignSelf: "stretch",
+      marginTop: 6,
+      paddingTop: 14,
+      borderTopWidth: 2,
+      borderTopColor: t.border,
+      borderStyle: "dashed",
+      alignItems: "center",
+    },
+    name: {
+      fontSize: 24,
+      fontWeight: "800",
+      color: t.text,
+      textAlign: "center",
+    },
+    nameMissing: {
+      color: t.muted,
+      fontWeight: "600",
+    },
+    nameInput: {
+      alignSelf: "stretch",
+      paddingVertical: 4,
+      borderBottomWidth: 2,
+      borderBottomColor: t.primary,
+    },
+    dots: {
+      flexDirection: "row",
+      justifyContent: "center",
+      flexWrap: "wrap",
+      gap: 8,
+      paddingBottom: 32,
+      paddingHorizontal: 24,
+    },
+    dot: {
+      width: 10,
+      height: 10,
+      borderRadius: 5,
+      backgroundColor: t.dot,
+    },
+    dotActive: {
+      width: 26,
+      backgroundColor: t.accent,
+    },
+    empty: {
+      flex: 1,
+      alignItems: "center",
+      justifyContent: "center",
+      padding: 24,
+      gap: 12,
+    },
+    emptyArt: {
+      width: 220,
+      height: 220,
+    },
+    title: {
+      fontSize: 26,
+      fontWeight: "800",
+      color: t.text,
+    },
+    subtitle: {
+      fontSize: 16,
+      color: t.muted,
+      textAlign: "center",
+      maxWidth: 360,
+    },
+    button: {
+      marginTop: 8,
+      backgroundColor: t.primary,
+      paddingHorizontal: 24,
+      paddingVertical: 14,
+      borderRadius: 999,
+    },
+    buttonText: {
+      color: t.onPrimary,
+      fontSize: 16,
+      fontWeight: "600",
+    },
+  });
+}
