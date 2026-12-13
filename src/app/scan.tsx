@@ -5,7 +5,7 @@ import {
   useCameraPermissions,
 } from "expo-camera";
 import { router } from "expo-router";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   KeyboardAvoidingView,
   Platform,
@@ -20,6 +20,7 @@ import {
 
 import { BarcodeImage } from "@/components/barcode-image";
 import { findBarcode, saveBarcode, typeLabel } from "@/lib/barcodes";
+import { type Theme, useTheme } from "@/lib/theme";
 
 type Pending = {
   data: string;
@@ -52,6 +53,8 @@ export default function ScanScreen() {
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const { width } = useWindowDimensions();
+  const theme = useTheme();
+  const styles = useMemo(() => makeStyles(theme), [theme]);
 
   async function onBarcodeScanned({ data, type }: BarcodeScanningResult) {
     // The camera fires many times per second; only take the first hit.
@@ -143,6 +146,7 @@ export default function ScanScreen() {
               if (error) setError(null);
             }}
             placeholder="e.g. Library card"
+            placeholderTextColor={theme.muted}
             autoFocus
             maxLength={60}
             returnKeyType="done"
@@ -176,104 +180,110 @@ export default function ScanScreen() {
       <View style={styles.overlay} pointerEvents="none">
         <View style={styles.frame} />
         <Text style={styles.overlayText}>
-          Point the camera at a barcode
+          Point the camera at a barcode ✨
         </Text>
       </View>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  flex: {
-    flex: 1,
-  },
-  form: {
-    flexGrow: 1,
-    alignItems: "center",
-    padding: 24,
-    gap: 12,
-  },
-  label: {
-    marginTop: 12,
-    fontSize: 15,
-    fontWeight: "600",
-  },
-  input: {
-    fontSize: 18,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: "#C4CBD3",
-    backgroundColor: "#FFFFFF",
-    color: "#111",
-    textAlign: "center",
-  },
-  error: {
-    color: "#D93025",
-    fontSize: 14,
-  },
-  disabled: {
-    opacity: 0.6,
-  },
-  secondary: {
-    marginTop: 4,
-    fontSize: 15,
-    color: "#208AEF",
-  },
-  container: {
-    flex: 1,
-    backgroundColor: "#000",
-  },
-  center: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    padding: 24,
-    gap: 16,
-  },
-  message: {
-    fontSize: 17,
-    textAlign: "center",
-  },
-  hint: {
-    fontSize: 15,
-    opacity: 0.7,
-    textAlign: "center",
-  },
-  button: {
-    alignItems: "center",
-    backgroundColor: "#208AEF",
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-    borderRadius: 10,
-  },
-  buttonText: {
-    color: "#FFF",
-    fontSize: 16,
-    fontWeight: "600",
-  },
-  overlay: {
-    ...StyleSheet.absoluteFill,
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 24,
-  },
-  frame: {
-    width: "75%",
-    aspectRatio: 1.6,
-    borderWidth: 3,
-    borderColor: "rgba(255,255,255,0.9)",
-    borderRadius: 16,
-  },
-  overlayText: {
-    color: "#FFF",
-    fontSize: 16,
-    fontWeight: "600",
-    backgroundColor: "rgba(0,0,0,0.55)",
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderRadius: 999,
-    overflow: "hidden",
-  },
-});
+function makeStyles(t: Theme) {
+  return StyleSheet.create({
+    flex: {
+      flex: 1,
+    },
+    form: {
+      flexGrow: 1,
+      alignItems: "center",
+      padding: 24,
+      gap: 12,
+    },
+    label: {
+      marginTop: 12,
+      fontSize: 15,
+      fontWeight: "700",
+      color: t.text,
+    },
+    input: {
+      fontSize: 18,
+      paddingHorizontal: 14,
+      paddingVertical: 12,
+      borderRadius: 16,
+      borderWidth: 2,
+      borderColor: t.border,
+      backgroundColor: t.surface,
+      color: t.text,
+      textAlign: "center",
+    },
+    error: {
+      color: t.danger,
+      fontSize: 14,
+    },
+    disabled: {
+      opacity: 0.6,
+    },
+    secondary: {
+      marginTop: 4,
+      fontSize: 15,
+      fontWeight: "600",
+      color: t.primary,
+    },
+    container: {
+      flex: 1,
+      backgroundColor: "#000",
+    },
+    center: {
+      flex: 1,
+      alignItems: "center",
+      justifyContent: "center",
+      padding: 24,
+      gap: 16,
+    },
+    message: {
+      fontSize: 17,
+      color: t.text,
+      textAlign: "center",
+    },
+    hint: {
+      fontSize: 15,
+      color: t.muted,
+      textAlign: "center",
+    },
+    button: {
+      alignItems: "center",
+      backgroundColor: t.primary,
+      paddingHorizontal: 24,
+      paddingVertical: 14,
+      borderRadius: 999,
+    },
+    buttonText: {
+      color: t.onPrimary,
+      fontSize: 16,
+      fontWeight: "600",
+    },
+    overlay: {
+      ...StyleSheet.absoluteFill,
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 24,
+    },
+    frame: {
+      width: "75%",
+      aspectRatio: 1.6,
+      borderWidth: 4,
+      borderColor: t.accent,
+      borderStyle: "dashed",
+      borderRadius: 24,
+    },
+    overlayText: {
+      color: "#FFF",
+      fontSize: 16,
+      fontWeight: "600",
+      backgroundColor: "rgba(74,45,115,0.8)",
+      paddingHorizontal: 14,
+      paddingVertical: 8,
+      borderRadius: 999,
+      overflow: "hidden",
+    },
+  });
+}

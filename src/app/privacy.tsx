@@ -1,4 +1,7 @@
+import { useMemo } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
+
+import { type Theme, useTheme } from "@/lib/theme";
 
 const EFFECTIVE_DATE = "December 11, 2026";
 
@@ -50,6 +53,8 @@ const SECTIONS: { heading: string; body: string[] }[] = [
 ];
 
 export default function PrivacyPolicy() {
+  const theme = useTheme();
+  const styles = useMemo(() => makeStyles(theme), [theme]);
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <View style={styles.inner}>
@@ -74,36 +79,41 @@ export default function PrivacyPolicy() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    padding: 24,
-    alignItems: "center",
-  },
-  inner: {
-    width: "100%",
-    maxWidth: 680,
-  },
-  title: {
-    fontSize: 26,
-    fontWeight: "700",
-    marginBottom: 4,
-  },
-  meta: {
-    fontSize: 14,
-    opacity: 0.6,
-    marginBottom: 16,
-  },
-  section: {
-    marginTop: 16,
-  },
-  heading: {
-    fontSize: 18,
-    fontWeight: "600",
-    marginBottom: 6,
-  },
-  paragraph: {
-    fontSize: 16,
-    lineHeight: 24,
-    marginBottom: 8,
-  },
-});
+function makeStyles(t: Theme) {
+  return StyleSheet.create({
+    container: {
+      padding: 24,
+      alignItems: "center",
+    },
+    inner: {
+      width: "100%",
+      maxWidth: 680,
+    },
+    title: {
+      fontSize: 26,
+      fontWeight: "800",
+      color: t.text,
+      marginBottom: 4,
+    },
+    meta: {
+      fontSize: 14,
+      color: t.muted,
+      marginBottom: 16,
+    },
+    section: {
+      marginTop: 16,
+    },
+    heading: {
+      fontSize: 18,
+      fontWeight: "700",
+      color: t.primary,
+      marginBottom: 6,
+    },
+    paragraph: {
+      fontSize: 16,
+      lineHeight: 24,
+      color: t.text,
+      marginBottom: 8,
+    },
+  });
+}
